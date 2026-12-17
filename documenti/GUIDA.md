@@ -138,4 +138,4 @@ Per dare la sveglia a un’altra persona, prima scollegala dal tuo account. La p
 | I tasti fanno la cosa sbagliata | Ripeti “Abbina i tasti” |
 | La temperatura è troppo alta o bassa | Cambia la correzione del sensore nella pagina web |
 
-Per provare senza la scheda c’è l’[emulatore](../emulatore/LEGGIMI.md).
+Per provare senza la scheda c’è l’[emulatore](https://fast0n.github.io/tiger-alarm-clock/emulatore/pub/).

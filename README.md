@@ -9,6 +9,8 @@
 ### TigerClock v0.1 ###
 Replacement board and firmware that fit the original case: ESP32-S3, USB-C, Wi-Fi, weather, web page, 3xAAA backup.
 
+**[▶ Try it in your browser](https://fast0n.github.io/tiger-alarm-clock/emulatore/pub/)** – the real firmware running on a simulated board.
+
 > ⚠️ **Prototype, never built yet.** Board dimensions come from photos: print the [1:1 template](scheda/Dima_1a1_da_stampare.pdf) and check it before ordering.
 
 <div><a><img src='scheda/TigerClock_v0.1_montata_retro.png' height='300' alt='TigerClock board, component side'/></a><a><img src='documenti/schermate.png' height='300' alt='Screens drawn by the firmware'/></a></div>
