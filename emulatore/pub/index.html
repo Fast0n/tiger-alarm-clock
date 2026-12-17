@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Emulatore TigerClock</title>
+<meta name="claude:search" content="Emulatore di una sveglia digitale con display a pixel blu. Esegue nel browser il firmware ESP32 della sveglia: si premono i tasti, si fa suonare la sveglia, si toglie la USB, si cambia meteo e Wi-Fi e si usa la pagina web di controllo. Simulatore, prova firmware.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f0f4f8,#0a1420);--card:light-dark(#fff,#122133);--ink:light-dark(#15202b,#e6eff6);--sub:light-dark(#4a5d6c,#a3b7c6);--line:light-dark(#cfe8f5,#24405a);--link:light-dark(#0277bd,#5cc9f2);--soft:light-dark(#e5f4fb,#1a3048)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h2{font-size:1.1rem;line-height:1.2}button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #10b2e8;outline-offset:3px}.m{font-family:"JetBrains Mono",monospace;font-size:.88rem}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#su{background:#0200a0;color:#fff;padding:24px 16px 28px}#su>div{max-width:1160px;margin:auto;display:grid;gap:8px 48px;justify-items:center}
+#su h1{font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.05;font-weight:700}#testo{justify-self:start;max-width:34rem}#testo p{margin-top:10px;color:#d5dcff}#stato{display:inline-block;background:#fff;color:#0200a0;border-radius:6px;padding:6px 10px}
+#ov{position:relative;width:min(100%,400px);padding-top:34px}
+#sopra{position:absolute;top:0;left:50%;width:38%;height:56px;margin-left:-19%;background:#10b2e8;color:#04233a;border:0;border-radius:14px 14px 0 0;padding:4px 0 24px;font-weight:700;line-height:1}
+#sopra:active,#sopra.giu{top:7px}
+#case{position:relative;background:#f7fbfe;border-radius:56px;padding:30px 26px 24px;border-bottom:8px solid #b9d3e4;cursor:pointer}
+#lcd{display:block;width:100%;border-radius:10px;background:#060b14}
+#tasti{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+#tasti button{min-height:48px;border:0;border-bottom:4px solid #015a8f;border-radius:6px;background:#0277bd;color:#fff;font-size:.9rem;padding:0}#tasti button:active,#tasti .giu{border-bottom-width:1px;margin-top:3px;min-height:45px}
+#nota{color:#d5dcff;font-size:.9rem;margin-top:12px;text-align:center;max-width:400px}#nota.su{background:#fff;color:#0200a0;border-radius:6px;padding:10px 14px;font-size:1rem}#rimetti{display:block;width:100%;margin-top:10px}
+@media(min-width:860px){#su{padding:44px 32px}#su>div{grid-template-columns:1fr 420px;align-items:center}}
+</style>
+<header id="su"><div>
+<div id="testo"><h1>Emulatore TigerClock</h1><p>Qui gira il firmware 0.1 vero della sveglia. Intorno c'è un ESP32 simulato.</p><p><span id="stato" class="m" role="status">Avvio</span></p></div>
+<div><div id="ov"><button id="sopra" data-k="4">Rimanda</button>
+<div id="case"><canvas id="lcd" width="672" height="500" role="img" aria-label="Schermo della sveglia"></canvas>
+<div id="tasti"><button data-k="0">TIME</button><button data-k="1">ALARM</button><button data-k="2">UP</button><button data-k="3">DOWN</button></div></div></div>
+<p id="nota">Tieni premuto TIME per l'ora, ALARM per la sveglia, il pulsante sopra per il codice dell'account. Tocca il case per accendere lo schermo.</p><button class="b p" id="rimetti" hidden>Ripristina la memoria di prova</button></div>
+</div></header>
+<style>
+main{max-width:1192px;margin:auto;padding:20px 16px 40px;display:grid;gap:16px}section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.due{display:grid;gap:16px;align-content:start}.az{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:14px}
+.b{min-height:44px;border:0;border-radius:6px;background:var(--soft);color:var(--link);padding:8px 12px}.b.p{background:#0277bd;color:#fff}
+.riga{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;margin-top:14px}.riga input[type=range]{grid-column:1/-1;width:100%;height:32px;accent-color:#0277bd;margin:0}.riga select{min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 8px}
+.sw{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin-top:8px;cursor:pointer}.sw input{width:24px;height:24px;accent-color:#0277bd;margin:0}.sub{color:var(--sub);font-size:.92rem;margin-top:6px}
+#web{display:flex;flex-direction:column}#url{background:var(--soft);border-radius:6px;padding:8px 12px;margin:12px 0 10px}#tel{position:relative;flex:1;min-height:560px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f0f4f8}#tel iframe{position:absolute;inset:0;width:100%;height:100%;border:0;color-scheme:light}
+#giu{position:absolute;inset:0;background:#f0f4f8;color:#15202b;display:grid;place-content:center;text-align:center;padding:24px}
+#log{margin:12px 0 0;height:170px;overflow:auto;background:#060b14;color:#bfe4ff;border-radius:6px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+li{margin-top:6px}ul{margin:8px 0 0;padding-left:20px}
+@media(min-width:860px){main{grid-template-columns:1fr 1fr}.int{grid-column:1/-1}}
+</style>
+<main>
+<div class="due">
+<section><h2>Tempo</h2><p class="m" id="mondo" style="margin-top:8px"></p><div class="az"><button class="b p" id="vai">Fai suonare la sveglia</button><button class="b" id="m1">Avanti 1 minuto</button><button class="b" id="o1">Avanti 1 ora</button></div><p class="sub" id="dettosv" role="status"></p></section>
+<section><h2>Corrente</h2><label class="sw">Cavo USB-C collegato<input type="checkbox" id="usb" checked></label><div class="riga"><label for="pile">Tensione delle 3 pile</label><output class="m" id="vpile"></output><input type="range" id="pile" min="3000" max="4800" step="50" value="4500"></div><p class="sub">Senza cavo lo schermo si spegne dopo 8 secondi e la sveglia va a dormire.</p></section>
+<section><h2>Ambiente</h2><div class="riga"><label for="stanza">Temperatura nella stanza</label><output class="m" id="vstanza"></output><input type="range" id="stanza" min="-5" max="40" step="0.5" value="21.5"></div>
+<label class="sw">Wi-Fi e internet funzionanti<input type="checkbox" id="rete" checked></label>
+<div class="riga"><label for="cielo">Tempo fuori</label><select id="cielo"><option value="0">Sereno</option><option value="2">Poco nuvoloso</option><option value="3">Nuvoloso</option><option value="45">Nebbia</option><option value="61" selected>Pioggia</option><option value="71">Neve</option><option value="95">Temporale</option></select></div>
+<div class="riga"><label for="fuori">Temperatura fuori</label><output class="m" id="vfuori"></output><input type="range" id="fuori" min="-15" max="42" step="1" value="14"></div><p class="sub">La sveglia rilegge il meteo ogni 15 minuti con il cavo, ogni 12 ore a pile. Usa “Avanti 1 ora” per vederlo cambiare.</p></section>
+<section><h2>Altro</h2><label class="sw">Suono del buzzer<input type="checkbox" id="audio" checked></label><div class="az"><button class="b" id="riavvia">Togli e ridai corrente</button><button class="b" id="vuota">Simula la prima accensione</button></div><p class="sub">La prima accensione azzera la memoria: Wi-Fi, sveglie e calibrazione dello schermo.</p></section>
+</div>
+<section id="web"><h2>Pagina web della sveglia</h2><p class="m" id="url">http://tigerclock.local</p><div id="tel"><iframe title="Pagina di controllo della sveglia"></iframe><div id="giu" hidden><p><b>La sveglia non risponde</b></p><p class="sub" style="color:#4a5d6c">La pagina web funziona solo con il cavo USB-C collegato.</p></div></div></section>
+<section class="int"><h2>Messaggi seriali</h2><pre id="log" class="m" tabindex="0" aria-label="Messaggi seriali"></pre></section>
+<section class="int"><h2>Cosa non è uguale alla sveglia vera</h2><ul><li>Contrasto, scie e angolo di visione dell'LCD non sono simulati.</li><li>Le posizioni dei contatti dell'LCD sono inventate: quelle vere si trovano con la calibrazione sulla scheda.</li><li>Consumi, durata delle pile e volume del buzzer vanno misurati.</li><li>Meteo, Wi-Fi, ricerca delle città e sito dell'account sono finti: il codice è sempre 123456 e non si può abbinare. Ricaricando la pagina si torna all'inizio.</li></ul></section>
+</main>
+<script src="scheda.js"></script><script>
+// Scheda finta: orologio, LCD, pile, memoria. Ogni risveglio riavvia il firmware, come sull'ESP32 vero.
+function creaScheda(ev) {
+  const usati = [...Array(28).keys(), ...Array.from({ length: 28 }, (_, i) => 39 + i)], vetro = Array.from({ length: 281 }, (_, i) => [usati[i >> 3], i & 7]);
+  const h = { val: [1, 4500, 21.4, 1, 0, 14, 61, 0], mem: {}, efuse: {}, corpo_fuori: '', mod: null, dorme: null, scarto: -Date.now() / 1000, salto: 0, t0: 0, ram: new Uint8Array(68), acceso: false, v5: 0, luce: 0, hz: 0, vetro };
+  const byte = s => Array.from(new TextEncoder().encode(s)); let rtc = null, spento = false, ultima = null;
+  h.mondo = () => Date.now() / 1000 + h.salto; h.ora = () => h.mondo() + h.scarto; h.ms = () => performance.now() - h.t0; h.regola = s => { h.scarto = s - h.mondo() };
+  h.pin = (p, v) => { if (p == 4) h.v5 = v; if (p == 16) h.luce = v; if (p == 17 && h.hz != v) { h.hz = v; ev.suono(v) } };
+  h.lcd = b => { if (b[0] == 0x80) h.ram.set(b.slice(2, 70)); if (b[0] == 0x84) h.acceso = b[1] == 3 };
+  h.log = t => ev.log(t.trimEnd()); h.risposta = (c, t, b) => { ultima = { stato: c, tipo: t, corpo: b } };
+  h.http_fuori = (u, b) => { if (ev.http) { const r = ev.http(u, b); h.corpo_fuori = r.corpo; return r.stato } h.corpo_fuori = JSON.stringify(JSON.parse(b).associa ? { associato: false, codice: '123456' } : { associato: false }); return 200 };
+  h.fine = (s, chi) => { const m = h.mod, p = m._emu_rtc(); if (s >= 0) rtc = m.HEAPU8.slice(p, p + m._emu_rtcn()); spento = true; h.dorme = s >= 0 ? { fino: h.mondo() + s, chi } : { fino: 0, chi: 0 }; h.hz && ev.suono(0); h.hz = 0; throw 'fine' };
+  const prova = f => { try { return f() } catch (e) { if (e !== 'fine') throw e } };
+  let avvio = false;
+  h.avvia = async causa => { if (avvio) return; avvio = true; spento = false; h.dorme = null; h.val[7] = causa; h.t0 = performance.now(); h.mod = await Scheda({ hw: h }); const m = h.mod; if (rtc) m.HEAPU8.set(rtc, m._emu_rtc()); prova(() => m._emu_setup()); avvio = false };
+  h.giro = async () => { if (avvio) return; if (spento) { const d = h.dorme; if (d.fino <= h.mondo()) await h.avvia(d.fino ? 1 : 0); else if (h.val[0] || h.val[4] & d.chi) await h.avvia(2); return } if (h.mod) prova(() => h.mod._emu_loop()) };
+  h.spegni = () => { rtc = null; h.scarto = -h.mondo(); h.luce = 0; h.acceso = false; return h.avvia(0) };
+  h.http = (met, u, corpo, token) => { if (spento || avvio || !h.mod || !h.val[0]) return null; ultima = null; prova(() => h.mod.ccall('emu_http', null, ['number', 'string', 'string', 'string'], [met == 'POST' ? 2 : 1, u, corpo || '', token || ''])); return ultima };
+  h.prossima = () => h.mod ? h.mod._emu_prossima() : 0;   // resta leggibile anche mentre dorme
+  h.avanti = s => { const m = h.prossima() - h.ora(); const p = m > 3 && m - 3 < s; h.salto += p ? m - 3 : s; return p };
+  h.schermo = () => vetro.map(([a, b]) => h.acceso && h.v5 ? h.ram[a] >> b & 1 : 0);
+  h.memoria = pronta => { h.mem = {}; if (pronta) h.mem = { ssid: byte('Casa'), pass: byte('prova'), sv: [7, 0, 1, 8, 30, 0] }; if (pronta) h.mem.mappa = vetro.flatMap(([a, b]) => { const v = a << 3 | b; return [v & 255, v >> 8] }) };
+  return h;
+}
+
+{
+const $ = i => document.getElementById(i), g = $('lcd').getContext('2d');
+let ac, osc, vol;
+const suona = hz => { if (!ac) return; vol.gain.value = hz && $('audio').checked ? .06 : 0; if (hz) osc.frequency.value = hz };
+const audio = () => { if (ac) { ac.state == 'suspended' && ac.resume(); return } try { ac = new AudioContext; osc = ac.createOscillator(); vol = ac.createGain(); osc.type = 'square'; vol.gain.value = 0; osc.connect(vol).connect(ac.destination); osc.start(); suona(h.hz) } catch (e) {} };
+addEventListener('pointerdown', audio); addEventListener('keydown', audio);
+const h = creaScheda({ suono: suona, log: t => { const l = $('log'); l.textContent = (l.textContent + new Date(h.mondo() * 1000).toLocaleTimeString('it') + '  ' + t + '\n').slice(-6000); l.scrollTop = l.scrollHeight } });
+window.emu = h;
+
+// tasti: almeno 150 ms, cosi' anche un tocco veloce sveglia la scheda
+const preme = {}, giu = k => { if (preme[k]) return; preme[k] = performance.now(); h.val[4] |= 1 << k }, su = k => { if (!preme[k]) return; const r = 150 - performance.now() + preme[k]; setTimeout(() => { h.val[4] &= ~(1 << k); preme[k] = 0 }, Math.max(0, r)) };
+document.querySelectorAll('[data-k]').forEach(b => { const k = +b.dataset.k, a = e => { e.stopPropagation(); b.classList.add('giu'); giu(k) }, z = () => { b.classList.remove('giu'); su(k) };
+  b.onpointerdown = e => { b.setPointerCapture(e.pointerId); a(e) }; b.onpointerup = b.onpointercancel = b.onblur = z; b.oncontextmenu = e => e.preventDefault();
+  b.onkeydown = e => { if (e.key == ' ' || e.key == 'Enter') { e.preventDefault(); a(e) } }; b.onkeyup = z });
+$('case').onpointerdown = () => giu(5); addEventListener('pointerup', () => su(5)); addEventListener('pointercancel', () => su(5));
+
+const campo = (i, n, u, d) => { const f = () => { h.val[n] = +$(i).value; if (u) $('v' + i).textContent = u(+$(i).value) }; $(i).oninput = f; f() }, gradi = v => v.toLocaleString('it') + ' °C';
+campo('pile', 1, v => (v / 1000).toLocaleString('it', { minimumFractionDigits: 2 }) + ' V'); campo('stanza', 2, gradi); campo('fuori', 5, gradi); campo('cielo', 6);
+$('usb').onchange = () => h.val[0] = +$('usb').checked; $('rete').onchange = () => h.val[3] = +$('rete').checked; $('audio').onchange = () => suona(h.hz);
+const ora = s => new Date(s * 1000).toLocaleTimeString('it', { hour: '2-digit', minute: '2-digit' }), dice = t => $('dettosv').textContent = t;
+const avanti = s => dice(h.avanti(s) ? 'Mi sono fermato 3 secondi prima della sveglia.' : '');
+$('m1').onclick = () => avanti(60); $('o1').onclick = () => avanti(3600);
+$('vai').onclick = () => { const p = h.prossima(); if (!p) return dice('Nessuna sveglia attiva: premi UP per accenderne una.'); if (p - h.ora() > 3) h.salto += p - h.ora() - 3; dice('Suona fra 3 secondi. Il pulsante sopra la rimanda di 5 minuti, i tasti sotto la spengono.') };
+const pagina = document.querySelector('iframe'), ricarica = () => { pagina.src = 'sveglia.html' };
+$('rimetti').onclick = async () => { h.memoria(true); await h.spegni(); ricarica() };
+$('riavvia').onclick = async () => { await h.spegni(); ricarica() }; $('vuota').onclick = async () => { h.memoria(false); await h.spegni(); ricarica(); dice('') };
+addEventListener('message', e => { if (e.source !== pagina.contentWindow || !e.data || !e.data.u) return; const d = e.data, w = e.source, chiedi = n => { const r = h.http(d.m, d.u, d.b, d.t); r || !n ? w.postMessage({ n: d.n, r }, '*') : setTimeout(chiedi, 100, n - 1) }; chiedi(15) });
+
+const VIVO = [191, 228, 255], BUIO = [27, 36, 48], mix = (a, b, q) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * q))})`;
+let vecchio = '';
+function disegna() {
+  const s = h.schermo(), q = Math.min(1, h.luce / 200), k = s.join('') + h.luce; if (k === vecchio) return; vecchio = k;
+  const luce = q ? .45 + .55 * q : 0, on = q ? mix(BUIO, [64, 168, 255], luce) : '#33475c', ion = q ? mix(BUIO, VIVO, luce) : '#4a6075', off = q ? mix([10, 17, 28], [12, 34, 66], luce) : '#0c131d';
+  g.fillStyle = '#060b14'; g.fillRect(0, 0, 672, 500);
+  for (let y = 0; y < 13; y++) for (let x = 0; x < 21; x++) { g.fillStyle = s[y * 21 + x] ? on : off; g.fillRect(21 + x * 30, 88 + y * 30, 27, 27) }
+  const c = s.slice(273).map(v => v ? ion : q ? '#16263c' : '#111a26'); g.lineWidth = 3.5; g.textBaseline = 'middle'; const T = (t, x, y, i, n) => { g.fillStyle = c[i]; g.font = `700 ${n}px sans-serif`; g.fillText(t, x, y) }, L = (i, ...p) => { g.strokeStyle = c[i]; g.beginPath(); p.forEach(([x, y], j) => j ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke() }, O = (i, x, y, r, a = 0, b = 7) => { g.strokeStyle = c[i]; g.beginPath(); g.arc(x, y, r, a, b); g.stroke() };
+  T('AM', 24, 46, 0, 28); T('PM', 84, 46, 1, 28); O(2, 172, 45, 20); L(2, [172, 32], [172, 45], [182, 51]);
+  for (const j of [0, 1]) { const x = 244 + j * 92; O(3 + j, x, 48, 18); L(3 + j, [x, 37], [x, 48], [x + 9, 48]); O(3 + j, x - 17, 30, 9, 2.4, 5.4); O(3 + j, x + 17, 30, 9, 4, 7); T(j + 1, x + 26, 60, 3 + j, 22) }
+  L(5, [452, 33], [474, 57], [463, 68], [463, 22], [474, 33], [452, 57]); T('z', 510, 56, 6, 32); T('z', 530, 36, 6, 32);
+  g.strokeStyle = c[7]; g.beginPath(); g.roundRect(612, 18, 14, 36, 7); g.stroke(); g.fillStyle = c[7]; g.beginPath(); g.arc(619, 60, 12, 0, 7); g.fill();
+}
+const NOTA = $('nota').textContent; let acceso = null, bip = -1e9;
+setInterval(() => { if (h.hz) bip = performance.now(); h.giro().catch(e => console.error(e)); disegna();
+  const d = h.dorme, t = d ? d.fino ? 'Dorme, si risveglia alle ' + ora(d.fino) : 'Si riavvia' : performance.now() - bip < 900 ? 'Sta suonando' : h.val[0] ? 'Accesa, alimentata da USB-C' : 'Accesa, a pile';
+  if (t !== $('stato').textContent) $('stato').textContent = t; const m = new Date(h.mondo() * 1000).toLocaleString('it', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', second: '2-digit' }); if (m !== $('mondo').textContent) $('mondo').textContent = m;
+  const vuota = !h.mem.mappa, n = vuota ? 'Schermo vuoto: la memoria è azzerata e i pixel vanno calibrati dalla pagina web, con il cavo collegato.' : d ? 'Schermo spento per risparmiare le pile. Tocca la sveglia per riaccenderlo.' : NOTA; if (n !== $('nota').textContent) { $('nota').textContent = n; $('nota').className = n === NOTA ? '' : 'su'; $('rimetti').hidden = !vuota }
+  const su = !!h.val[0]; if (su !== acceso) { if (su && acceso === false) setTimeout(ricarica, 1500); $('giu').hidden = su; acceso = su } }, 20);
+h.memoria(true); h.avvia(0).then(ricarica).catch(e => { $('stato').textContent = 'Il browser non riesce ad avviare il firmware'; console.error(e) });
+}
+</script></body></html>
