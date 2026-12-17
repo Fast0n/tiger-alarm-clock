@@ -1,0 +1,5 @@
+<script>/* Ponte dell'emulatore: le chiamate alla sveglia passano alla finestra che la simula. Il resto e' la pagina vera del firmware. */
+{let n=0;const att={};addEventListener('message',e=>{if(e.source!==parent||!e.data||!att[e.data.n])return;const{n:k,r}=e.data;r?att[k].ok(new Response(r.corpo,{status:r.stato,headers:{'Content-Type':r.tipo}})):att[k].no(Error('La sveglia non risponde'));delete att[k]});
+const CITTA=[['Reggio Calabria',38.11,15.65],['Roma',41.89,12.48],['Milano',45.46,9.19],['Napoli',40.85,14.27],['Torino',45.07,7.69],['Palermo',38.12,13.36]];
+window.fetch=(u,o={})=>{if(!u.startsWith('/api/')){const q=decodeURIComponent(u.split('name=')[1]||'').toLowerCase();return Promise.resolve(new Response(JSON.stringify({results:CITTA.filter(c=>c[0].toLowerCase().includes(q)).map(c=>({name:c[0],country:'Italia',latitude:c[1],longitude:c[2]}))})))}
+if(o.body instanceof FormData)return Promise.reject(Error("L'aggiornamento non funziona nell'emulatore"));return new Promise((ok,no)=>{const k=++n;att[k]={ok,no};parent.postMessage({n:k,u,m:o.method||'GET',b:o.body||'',t:(o.headers||{})['X-Token']||''},'*')})}}</script>

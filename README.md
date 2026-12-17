@@ -6,6 +6,22 @@
 
 
 
+### TigerClock v0.1 ###
+Replacement board and firmware that fit the original case: ESP32-S3, USB-C, Wi-Fi, weather, web page, 3xAAA backup.
+
+> ⚠️ **Prototype, never built yet.** Board dimensions come from photos: print the [1:1 template](scheda/Dima_1a1_da_stampare.pdf) and check it before ordering.
+
+<div><a><img src='scheda/TigerClock_v0.1_montata_retro.png' height='300' alt='TigerClock board, component side'/></a><a><img src='documenti/schermate.png' height='300' alt='Screens drawn by the firmware'/></a></div>
+
+| Folder | Content (docs in Italian) |
+| --- | --- |
+| [`scheda/`](scheda/LEGGIMI.md) | [Schematic (PDF)](scheda/Schema_elettrico.pdf), KiCad 7 files, Gerber, BOM, centroid for PCBWay |
+| [`firmware/`](firmware/LEGGIMI.md) | PlatformIO source and ready-to-flash binaries |
+| [`emulatore/`](emulatore/LEGGIMI.md) | The real firmware running in the browser |
+| [`documenti/`](documenti) | [User guide](documenti/GUIDA.md) and [datasheet](documenti/DATASHEET.md) |
+
+----------------------------------------------------------
+
 ### Specifications ###
 * Alarm clock functions
 * Temperature Sensor
