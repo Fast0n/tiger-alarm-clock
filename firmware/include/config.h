@@ -22,6 +22,7 @@
 #define CLOUD_URL ""           // es. "https://tuonome.altervista.org": solo un sito tuo, riceve il segreto della scheda
 #define SNOOZE_MIN 5
 #define SUONA_MAX_S 120
+#define LUNGO_MS 3000         // pressione lunga, come da libretto
 #define SVEGLIO_PILE_MS 8000   // luce accesa dopo un tocco, a pile
 #define SYNC_ORE 12            // a pile: ora e meteo ogni N ore
 #define PILE_SCARICHE_MV 3450

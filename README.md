@@ -74,12 +74,25 @@ Do you own this clock? The most useful things are **caliper measurements** of th
 
 ## About the original clock
 
-<div align="center"><img src="img/img-website-1.jpg" height="220" alt="Flying Tiger alarm clock showing the time"> <img src="img/img-website-2.jpg" height="220" alt="Flying Tiger alarm clock showing a heart"> <img src="img/img-website-3.jpg" height="220" alt="Flying Tiger alarm clock from the side"></div>
+<div align="center"><img src="img/clock_front.png" height="240" alt="Blue Flying Tiger alarm clock showing 12:27"> <img src="img/img-website-2.jpg" height="240" alt="Flying Tiger alarm clock showing a heart"> <img src="img/clock_side.png" height="240" alt="Blue Flying Tiger alarm clock, screen off"></div>
 
 Sold by Flying Tiger Copenhagen, 10 × 9.8 × 8.7 cm, powered by 5 V or 3 AAA batteries.
 
 <details>
 <summary>Screen map and similar clocks</summary>
+
+Original button functions (from the Japanese manual), kept in TigerClock:
+
+| Button | Short press | Long press |
+| --- | --- | --- |
+| TIME | Display mode: dP-1 time → date → temperature, dP-2 time only | Set 12/24 h → hour → minute → year → month → day |
+| ALARM | Alarm 1, press again for alarm 2 | Set hour → minute of that alarm |
+| UP | Alarm 1 → alarm 2 → both → off. While setting: change value | – |
+| DOWN | °C / °F. While setting: change value | – |
+| Top bar | Screen on; while ringing: snooze 5 minutes | – |
+| Vibration sensor | Screen on | – |
+
+<img src="img/manual_jp.png" width="760" alt="Original Japanese quick guide of the buttons">
 
 The LCD has 21×13 pixels plus 8 icons:
 

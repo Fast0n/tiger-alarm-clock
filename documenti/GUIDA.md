@@ -43,29 +43,29 @@ Lo schermo resta vuoto finché questo passaggio non è finito. Si fa una volta s
 | Tasto | Pressione breve | Tenuto premuto |
 | --- | --- | --- |
 | TIME | dP-1: alterna ora, data, temperatura e meteo. dP-2: solo ora | regola formato, data e ora |
-| ALARM | mostra la sveglia 1, poi la 2 | regola la sveglia mostrata |
+| ALARM | icona della sveglia 1, poi della 2 | mentre l’icona lampeggia: regola quella sveglia |
 | UP | attiva a turno: la 1, la 2, entrambe, nessuna | – |
 | DOWN | cambia tra °C e °F | – |
-| Sopra | mostra una faccina; se suona, rimanda di 5 minuti | – |
+| Sopra | accende lo schermo; se suona, rimanda di 5 minuti | – |
 
 ### Regola una sveglia
 
 1. Premi ALARM una volta per la sveglia 1, due volte per la 2.
-2. Tieni premuto ALARM finché l’ora lampeggia.
+2. Mentre l’icona della sveglia lampeggia, tieni premuto ALARM per circa 3 secondi, finché l’ora lampeggia.
 3. Cambia l’ora con UP e DOWN, poi premi ALARM.
 4. Cambia i minuti con UP e DOWN, poi premi ALARM: la sveglia è salvata e attiva.
 
 ### Quando suona
 
 - **Pulsante sopra:** rimanda di 5 minuti.
-- **Uno dei 4 tasti sotto:** la spegne.
+- **ALARM:** la spegne.
 - **Nessun tasto:** dopo 2 minuti si rimanda da sola di 5 minuti.
 
 ### Regola l’ora a mano
 
 Con il Wi-Fi l’ora si imposta da sola. Senza Wi-Fi:
 
-1. Tieni premuto TIME.
+1. Tieni premuto TIME per circa 3 secondi, finché l’ora lampeggia.
 2. Cambia il valore con UP e DOWN e passa al successivo con TIME: formato, ora, minuti, anno, mese, giorno.
 3. Dopo il giorno premi ancora TIME per salvare. Se ti fermi per 15 secondi, l’ora non viene salvata.
 

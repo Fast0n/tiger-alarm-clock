@@ -111,10 +111,10 @@ Il firmware riprende le funzioni dell’originale e aggiunge ora da internet, me
 | Tasto | Pressione breve | Pressione lunga |
 | --- | --- | --- |
 | TIME | giro di schermate (dP-1) o solo ora (dP-2) | regola formato, ora, minuti, anno, mese, giorno |
-| ALARM | mostra la sveglia 1, poi la 2 | regola la sveglia mostrata |
+| ALARM | icona della sveglia 1, poi della 2 | mentre l’icona lampeggia: regola quella sveglia |
 | UP | attiva nessuna, la 1, la 2 o entrambe | – |
 | DOWN | °C o °F, e mostra la temperatura | – |
-| Sopra | faccina; se suona, rimanda di 5 minuti | – |
+| Sopra | accende lo schermo; se suona, rimanda di 5 minuti | – |
 
 | Funzione | Con USB | Con le pile |
 | --- | --- | --- |

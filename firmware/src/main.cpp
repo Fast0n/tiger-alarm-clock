@@ -222,7 +222,7 @@ void reteUsb() {
   } else if (!punto && !detto && millis() - inizio > 25000) puntoAccesso();          // password cambiata o rete assente
 }
 
-// ---------- tasti: breve al rilascio, lunga dopo 0,7 s, ripetizione in regolazione
+// ---------- tasti: breve al rilascio, lunga dopo 3 s (come l'originale), ripetizione in regolazione
 enum Tasto : uint8_t { T_TIME, T_ALARM, T_SU, T_GIU, T_SOPRA, N_TASTI };
 const uint8_t P1[4] = PIN_P1;
 
@@ -257,9 +257,9 @@ void zitto(bool rimanda) { suono(0); rinvio = rimanda ? time(nullptr) + SNOOZE_M
 
 void premuto(uint8_t t, bool lungo) {
   Serial.printf("tasto %u %s\n", t, lungo ? "lungo" : "breve"); sveglio();
-  if (stato == SUONA) return zitto(t == T_SOPRA);            // sopra = rimanda, sotto = spegni
+  if (stato == SUONA) { if (t == T_SOPRA || t == T_ALARM) zitto(t == T_SOPRA); return; }   // come l'originale: sopra rimanda, ALARM spegne
   if (stato == CALIBRA || stato == IMPARA) return;
-  if (t == T_SOPRA) { if (stato == REG_SV) { salva(); ricalcola(); } vai(NORMALE); if (lungo) return cloudAssocia(); faccia = (Faccia)(esp_random() % F_N); tFaccia = millis(); return; }
+  if (t == T_SOPRA) { if (stato == REG_SV) { salva(); ricalcola(); } vai(NORMALE); if (lungo) cloudAssocia(); return; }   // breve: solo accende lo schermo
   if (stato == REG_ORA || stato == REG_SV) {
     if (t == T_SU || t == T_GIU) return regola(t == T_SU ? 1 : -1);
     tStato = millis();
@@ -270,7 +270,7 @@ void premuto(uint8_t t, bool lungo) {
   switch (t) {
     case T_TIME: if (lungo) { time_t o = time(nullptr); reg = *localtime(&o); if (!oraValida()) { reg.tm_year = 126; reg.tm_mon = 11; reg.tm_mday = 16; } vai(REG_ORA); }
                  else { cfg.ruota = !cfg.ruota; salva(); vai(NORMALE); messaggio(cfg.ruota ? "dP-1" : "dP-2"); } break;
-    case T_ALARM: if (lungo) vai(REG_SV); else { if (stato == VEDI_SV && ++quale > 1) { quale = 0; vai(NORMALE); } else { if (stato != VEDI_SV) quale = 0; vai(VEDI_SV); } } break;
+    case T_ALARM: if (lungo && stato == VEDI_SV) vai(REG_SV); else if (lungo) { quale = 0; vai(VEDI_SV); } else { if (stato == VEDI_SV && ++quale > 1) { quale = 0; vai(NORMALE); } else { if (stato != VEDI_SV) quale = 0; vai(VEDI_SV); } } break;
     case T_SU: { uint8_t v = ((cfg.sv[0].attiva | cfg.sv[1].attiva << 1) + 1) & 3; cfg.sv[0].attiva = v & 1; cfg.sv[1].attiva = v >> 1; rinvio = 0; salva(); ricalcola(); } break;
     case T_GIU: cfg.celsius = !cfg.celsius; salva(); vai(NORMALE, 2); break;              // mostra subito la temperatura
   }
@@ -281,7 +281,7 @@ void tasti() {
   for (int i = 0; i < N_TASTI; i++) {
     bool p = i == T_SOPRA ? !digitalRead(PIN_SOPRA) : c == coppie[i];
     if (p && !giu[i]) { giu[i] = ora ? ora : 1; fatto[i] = false; }
-    else if (p && !fatto[i] && ora - giu[i] > 700) { fatto[i] = true; rip[i] = ora; premuto(i, true); }
+    else if (p && !fatto[i] && ora - giu[i] > LUNGO_MS) { fatto[i] = true; rip[i] = ora; premuto(i, true); }
     else if (p && fatto[i] && (i == T_SU || i == T_GIU) && (stato == REG_ORA || stato == REG_SV) && ora - rip[i] > 120) { rip[i] = ora; regola(i == T_SU ? 1 : -1); sveglio(); }
     else if (!p && giu[i]) { if (!fatto[i] && ora - giu[i] > 25) premuto(i, false); giu[i] = 0; }
   }
@@ -308,6 +308,7 @@ void disegna() {
       break;
     case VEDI_SV: case REG_SV: {
       const Sveglia &x = cfg.sv[quale]; s.icone = quale ? IC_SV2 : IC_SV1; bool r = stato == REG_SV;
+      if (!r) { if (lampo || ms - tStato < 400) disegnaSveglia(s, quale + 1); break; }      // icona che lampeggia, poi tieni premuto ALARM
       disegnaOra(s, x.h, x.m, cfg.h24, true, !r || passo != 0 || lampo, !r || passo != 1 || lampo); break; }
     case IMPARA: { static const char *const n[] = {"TIME", "ALARM", "UP", "DOWN"}; disegnaTesto(s, n[passo & 3], 1); break; }
     case SUONA: if (ms / 2000 % 2) disegnaFaccia(s, F_OCCHI, ms / 250); else disegnaOra(s, t.tm_hour, t.tm_min, cfg.h24, true); break;
@@ -388,6 +389,7 @@ void loop() {
       if (prossima != rinvio) { struct tm p = *localtime(&prossima); suonata = 0; for (int i = 0; i < 2; i++) if (cfg.sv[i].attiva && cfg.sv[i].h == p.tm_hour && cfg.sv[i].m == p.tm_min) suonata |= 1 << i; }
       rinvio = 0; vai(SUONA);
     } prossima = 0; ricalcola(); }
+  ms = millis();     // tasti e sveglia possono aver appena cambiato tStato: con il vecchio ms la differenza andrebbe sotto zero
   if (stato == SUONA) {
     sveglio(); uint32_t f = (ms - tStato) % 1000; suono(f < 100 || (f >= 200 && f < 300) || (f >= 400 && f < 500) ? 2700 : 0);
     if (ms - tStato > SUONA_MAX_S * 1000UL) zitto(true);

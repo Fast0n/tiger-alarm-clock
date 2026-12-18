@@ -92,6 +92,13 @@ inline void disegnaMeteo(Schermo &s, Meteo m, float c, bool celsius) {
 
 // --- faccine
 enum Faccia : uint8_t { F_OCCHI, F_SPIRALE, F_CUORE, F_FELICE, F_SONNO, F_N };
+// sveglia a pixel del libretto (icona F), con il numero 1 o 2
+inline void disegnaSveglia(Schermo &s, int n) {
+  static const char *const sv[12] = {"#.#.....#.#", ".##.....##.", "#.#######.#", "..#.....#..", ".#.......#.", ".#...#...#.", ".#..###..#.",
+                                     ".#...#...#.", ".#..###..#.", ".#.......#.", "..#######..", ".#.......#."};
+  static const char *const uno[5] = {".#.", "##.", ".#.", ".#.", "###"}, *const due[5] = {"##.", "..#", ".#.", "#..", "###"};
+  bitmap(s, 3, 0, sv, 12); bitmap(s, 16, 7, n == 1 ? uno : due, 5);
+}
 inline void disegnaFaccia(Schermo &s, Faccia f, int q) {   // q = fotogramma
   static const char *const aperto[7] = {".#####.", "#######", "##..###", "##..###", "#######", "#######", ".#####."};
   static const char *const chiuso[7] = {".......", ".......", ".......", "#######", ".......", ".......", "......."};

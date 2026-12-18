@@ -15,15 +15,15 @@
 Finché l'LCD non è calibrato la pagina è aperta, perché il PIN non si potrebbe leggere. Dopo, l'accesso chiede un PIN di 4 cifre che compare sulla sveglia.
 
 ## Tasti
-| Tasto | Breve | Lungo |
+| Tasto | Breve | Lungo (3 s, come l'originale) |
 |---|---|---|
 | TIME | giro schermate (dP-1) o solo ora (dP-2) | regola 12/24 h, ora, minuti, anno, mese, giorno |
-| ALARM | mostra sveglia 1, 2 | regola la sveglia mostrata |
+| ALARM | icona della sveglia 1, poi 2 (lampeggia) | mentre l'icona lampeggia: regola quella sveglia |
 | UP | attiva: nessuna, 1, 2, entrambe | – |
 | DOWN | °C / °F e temperatura | – |
-| Sopra | faccina e luce; **se suona, rimanda di 5 minuti** | codice per collegarla all'account |
+| Sopra | accende lo schermo; **se suona, rimanda di 5 minuti** | codice per collegarla all'account |
 
-Quando suona, uno dei tasti sotto la spegne. Un tocco sul case accende lo schermo.
+Quando suona, ALARM la spegne; gli altri tasti sotto non fanno nulla. Un tocco sul case accende lo schermo.
 **Alla prima accensione** apri la pagina, sezione *Tasti*, premi *Abbina* e poi TIME, ALARM, UP, DOWN in ordine: la sveglia impara quali fili chiude ogni tasto.
 
 ## Icone

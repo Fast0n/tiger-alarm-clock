@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><title>Emulatore TigerClock</title>
-<meta name="claude:search" content="Emulatore di una sveglia digitale con display a pixel blu. Esegue nel browser il firmware ESP32 della sveglia: si premono i tasti, si fa suonare la sveglia, si toglie la USB, si cambia meteo e Wi-Fi e si usa la pagina web di controllo. Simulatore, prova firmware.">
+<meta name="claude:search" content="Emulatore di una sveglia digitale tonda e blu con schermo nero a pixel bianchi. Esegue nel browser il firmware ESP32 della sveglia: si premono i tasti, si fa suonare la sveglia, si toglie la USB, si cambia meteo e Wi-Fi e si usa la pagina web di controllo. Simulatore, prova firmware.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M9 54A27 27 0 1 1 55 54Z' fill='%23fff' stroke='%23000' stroke-width='3'/%3E%3Cellipse cx='34' cy='26' rx='22' ry='19'/%3E%3Cg fill='%23fff'%3E%3Crect x='13.0' y='19.0' width='2' height='2'/%3E%3Crect x='15.3' y='19.0' width='2' height='2'/%3E%3Crect x='17.6' y='19.0' width='2' height='2'/%3E%3Crect x='13.0' y='21.3' width='2' height='2'/%3E%3Crect x='17.6' y='21.3' width='2' height='2'/%3E%3Crect x='13.0' y='23.6' width='2' height='2'/%3E%3Crect x='17.6' y='23.6' width='2' height='2'/%3E%3Crect x='13.0' y='25.9' width='2' height='2'/%3E%3Crect x='17.6' y='25.9' width='2' height='2'/%3E%3Crect x='13.0' y='28.2' width='2' height='2'/%3E%3Crect x='15.3' y='28.2' width='2' height='2'/%3E%3Crect x='17.6' y='28.2' width='2' height='2'/%3E%3Crect x='22.2' y='19.0' width='2' height='2'/%3E%3Crect x='24.5' y='19.0' width='2' height='2'/%3E%3Crect x='26.8' y='19.0' width='2' height='2'/%3E%3Crect x='22.2' y='21.3' width='2' height='2'/%3E%3Crect x='26.8' y='21.3' width='2' height='2'/%3E%3Crect x='22.2' y='23.6' width='2' height='2'/%3E%3Crect x='24.5' y='23.6' width='2' height='2'/%3E%3Crect x='26.8' y='23.6' width='2' height='2'/%3E%3Crect x='22.2' y='25.9' width='2' height='2'/%3E%3Crect x='26.8' y='25.9' width='2' height='2'/%3E%3Crect x='22.2' y='28.2' width='2' height='2'/%3E%3Crect x='24.5' y='28.2' width='2' height='2'/%3E%3Crect x='26.8' y='28.2' width='2' height='2'/%3E%3Crect x='31.4' y='21.3' width='2' height='2'/%3E%3Crect x='31.4' y='25.9' width='2' height='2'/%3E%3Crect x='36.0' y='19.0' width='2' height='2'/%3E%3Crect x='38.3' y='19.0' width='2' height='2'/%3E%3Crect x='40.6' y='19.0' width='2' height='2'/%3E%3Crect x='40.6' y='21.3' width='2' height='2'/%3E%3Crect x='36.0' y='23.6' width='2' height='2'/%3E%3Crect x='38.3' y='23.6' width='2' height='2'/%3E%3Crect x='40.6' y='23.6' width='2' height='2'/%3E%3Crect x='40.6' y='25.9' width='2' height='2'/%3E%3Crect x='36.0' y='28.2' width='2' height='2'/%3E%3Crect x='38.3' y='28.2' width='2' height='2'/%3E%3Crect x='40.6' y='28.2' width='2' height='2'/%3E%3Crect x='45.2' y='19.0' width='2' height='2'/%3E%3Crect x='47.5' y='19.0' width='2' height='2'/%3E%3Crect x='49.8' y='19.0' width='2' height='2'/%3E%3Crect x='45.2' y='21.3' width='2' height='2'/%3E%3Crect x='45.2' y='23.6' width='2' height='2'/%3E%3Crect x='47.5' y='23.6' width='2' height='2'/%3E%3Crect x='49.8' y='23.6' width='2' height='2'/%3E%3Crect x='45.2' y='25.9' width='2' height='2'/%3E%3Crect x='49.8' y='25.9' width='2' height='2'/%3E%3Crect x='45.2' y='28.2' width='2' height='2'/%3E%3Crect x='47.5' y='28.2' width='2' height='2'/%3E%3Crect x='49.8' y='28.2' width='2' height='2'/%3E%3C/g%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -13,24 +14,28 @@ h1,h2,p{margin:0}h2{font-size:1.1rem;line-height:1.2}button,select,input{font:in
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-#su{background:#0200a0;color:#fff;padding:24px 16px 28px}#su>div{max-width:1160px;margin:auto;display:grid;gap:8px 48px;justify-items:center}
-#su h1{font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.05;font-weight:700}#testo{justify-self:start;max-width:34rem}#testo p{margin-top:10px;color:#d5dcff}#stato{display:inline-block;background:#fff;color:#0200a0;border-radius:6px;padding:6px 10px}
-#ov{position:relative;width:min(100%,400px);padding-top:34px}
-#sopra{position:absolute;top:0;left:50%;width:38%;height:56px;margin-left:-19%;background:#10b2e8;color:#04233a;border:0;border-radius:14px 14px 0 0;padding:4px 0 24px;font-weight:700;line-height:1}
-#sopra:active,#sopra.giu{top:7px}
-#case{position:relative;background:#f7fbfe;border-radius:56px;padding:30px 26px 24px;border-bottom:8px solid #b9d3e4;cursor:pointer}
-#lcd{display:block;width:100%;border-radius:10px;background:#060b14}
-#tasti{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
-#tasti button{min-height:48px;border:0;border-bottom:4px solid #015a8f;border-radius:6px;background:#0277bd;color:#fff;font-size:.9rem;padding:0}#tasti button:active,#tasti .giu{border-bottom-width:1px;margin-top:3px;min-height:45px}
-#nota{color:#d5dcff;font-size:.9rem;margin-top:12px;text-align:center;max-width:400px}#nota.su{background:#fff;color:#0200a0;border-radius:6px;padding:10px 14px;font-size:1rem}#rimetti{display:block;width:100%;margin-top:10px}
+#su{background:#e9edf3;color:#15202b;padding:24px 16px 28px}#su>div{max-width:1160px;margin:auto;display:grid;gap:8px 48px;justify-items:center}
+#su h1{font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.05;font-weight:700;color:#0200a0}#testo{justify-self:start;max-width:34rem}#testo p{margin-top:10px;color:#4a5d6c}#stato{display:inline-block;background:#0200a0;color:#fff;border-radius:6px;padding:6px 10px}
+#ov{width:min(100%,400px);display:flex;flex-direction:column;align-items:center}
+#sopra{width:30%;height:34px;margin-bottom:-8px;position:relative;z-index:1;border:0;border-radius:17px 17px 6px 6px;background:radial-gradient(circle,#5b6b80 1.6px,transparent 2px) 0 0/9px 9px,#d9dee6;box-shadow:inset 0 -4px 0 #aab4c2;cursor:pointer}
+#sopra:active,#sopra.giu{transform:translateY(4px);box-shadow:inset 0 -1px 0 #aab4c2}
+#case{position:relative;width:100%;aspect-ratio:1/.88;overflow:hidden;cursor:pointer;border-radius:0 0 18px 18px/0 0 10px 10px}
+#case::before{content:"";position:absolute;inset:0 0 auto;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 25%,#4a68ff,#1838e0 40%,#0c1e9c 85%)}
+#cupola{position:absolute;left:11%;top:2%;width:82%;aspect-ratio:1/.93;border-radius:50%;background:radial-gradient(ellipse at 28% 22%,#3a3f4a 0,#07080c 38%,#000 70%);box-shadow:inset 0 -6px 18px #000,0 2px 0 #0a1450}
+#cupola::after{content:"";position:absolute;left:12%;top:8%;width:22%;height:40%;border-radius:50%;background:linear-gradient(160deg,#fff3,#fff0 70%);transform:rotate(18deg);pointer-events:none}
+#lcd{position:absolute;left:10%;top:22%;width:80%;display:block}
+#tasti{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:84%;margin-top:18px}
+#tasti button{display:grid;justify-items:center;gap:6px;background:none;border:0;padding:0;color:#15202b;font-size:.8rem;font-weight:700;letter-spacing:.02em;min-height:48px}
+#tasti button::before{content:"";width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid #15202b;box-shadow:0 3px 0 #15202b}#tasti button:active::before,#tasti .giu::before{transform:translateY(3px);box-shadow:none}
+#nota{color:#4a5d6c;font-size:.9rem;margin-top:14px;text-align:center;max-width:400px}#nota.su{background:#0200a0;color:#fff;border-radius:6px;padding:10px 14px;font-size:1rem}#rimetti{display:block;width:100%;margin-top:10px}
 @media(min-width:860px){#su{padding:44px 32px}#su>div{grid-template-columns:1fr 420px;align-items:center}}
 </style>
 <header id="su"><div>
 <div id="testo"><h1>Emulatore TigerClock</h1><p>Qui gira il firmware 0.1 vero della sveglia. Intorno c'è un ESP32 simulato.</p><p><span id="stato" class="m" role="status">Avvio</span></p></div>
-<div><div id="ov"><button id="sopra" data-k="4">Rimanda</button>
-<div id="case"><canvas id="lcd" width="672" height="500" role="img" aria-label="Schermo della sveglia"></canvas>
-<div id="tasti"><button data-k="0">TIME</button><button data-k="1">ALARM</button><button data-k="2">UP</button><button data-k="3">DOWN</button></div></div></div>
-<p id="nota">Tieni premuto TIME per l'ora, ALARM per la sveglia, il pulsante sopra per il codice dell'account. Tocca il case per accendere lo schermo.</p><button class="b p" id="rimetti" hidden>Ripristina la memoria di prova</button></div>
+<div><div id="ov"><button id="sopra" data-k="4" aria-label="Pulsante sopra (E)"></button>
+<div id="case" aria-label="Sveglia: toccala per accendere lo schermo"><div id="cupola"><canvas id="lcd" width="672" height="500" role="img" aria-label="Schermo della sveglia"></canvas></div></div>
+<div id="tasti"><button data-k="0">TIME</button><button data-k="1">ALARM</button><button data-k="2">UP</button><button data-k="3">DOWN</button></div></div>
+<p id="nota">TIME: cambia display, tieni premuto 3 s per l'ora. ALARM: premi una o due volte e, mentre l'icona lampeggia, tienilo premuto per la sveglia. UP: attiva le sveglie. DOWN: °C/°F. Sopra: rimanda; ALARM spegne. Tocca la sveglia per accendere lo schermo.</p><button class="b p" id="rimetti" hidden>Ripristina la memoria di prova</button></div>
 </div></header>
 <style>
 main{max-width:1192px;margin:auto;padding:20px 16px 40px;display:grid;gap:16px}section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
@@ -115,10 +120,11 @@ const VIVO = [191, 228, 255], BUIO = [27, 36, 48], mix = (a, b, q) => `rgb(${a.m
 let vecchio = '';
 function disegna() {
   const s = h.schermo(), q = Math.min(1, h.luce / 200), k = s.join('') + h.luce; if (k === vecchio) return; vecchio = k;
-  const luce = q ? .45 + .55 * q : 0, on = q ? mix(BUIO, [64, 168, 255], luce) : '#33475c', ion = q ? mix(BUIO, VIVO, luce) : '#4a6075', off = q ? mix([10, 17, 28], [12, 34, 66], luce) : '#0c131d';
-  g.fillStyle = '#060b14'; g.fillRect(0, 0, 672, 500);
-  for (let y = 0; y < 13; y++) for (let x = 0; x < 21; x++) { g.fillStyle = s[y * 21 + x] ? on : off; g.fillRect(21 + x * 30, 88 + y * 30, 27, 27) }
-  const c = s.slice(273).map(v => v ? ion : q ? '#16263c' : '#111a26'); g.lineWidth = 3.5; g.textBaseline = 'middle'; const T = (t, x, y, i, n) => { g.fillStyle = c[i]; g.font = `700 ${n}px sans-serif`; g.fillText(t, x, y) }, L = (i, ...p) => { g.strokeStyle = c[i]; g.beginPath(); p.forEach(([x, y], j) => j ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke() }, O = (i, x, y, r, a = 0, b = 7) => { g.strokeStyle = c[i]; g.beginPath(); g.arc(x, y, r, a, b); g.stroke() };
+  const luce = q ? .55 + .45 * q : 0, on = q ? mix([40, 50, 70], [214, 228, 255], luce) : '#2a3242', ion = on, off = 'rgba(255,255,255,.022)';
+  g.clearRect(0, 0, 672, 500); g.shadowColor = q ? 'rgba(170,200,255,.55)' : 'transparent';
+  for (let y = 0; y < 13; y++) for (let x = 0; x < 21; x++) { const a = s[y * 21 + x]; g.shadowBlur = a ? 10 : 0; g.fillStyle = a ? on : off; g.fillRect(21 + x * 30, 88 + y * 30, 26, 26) }
+  g.shadowBlur = 0;
+  const c = s.slice(273).map(v => v ? ion : 'rgba(255,255,255,.04)'); g.lineWidth = 3.5; g.textBaseline = 'middle'; const T = (t, x, y, i, n) => { g.fillStyle = c[i]; g.font = `700 ${n}px sans-serif`; g.fillText(t, x, y) }, L = (i, ...p) => { g.strokeStyle = c[i]; g.beginPath(); p.forEach(([x, y], j) => j ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke() }, O = (i, x, y, r, a = 0, b = 7) => { g.strokeStyle = c[i]; g.beginPath(); g.arc(x, y, r, a, b); g.stroke() };
   T('AM', 24, 46, 0, 28); T('PM', 84, 46, 1, 28); O(2, 172, 45, 20); L(2, [172, 32], [172, 45], [182, 51]);
   for (const j of [0, 1]) { const x = 244 + j * 92; O(3 + j, x, 48, 18); L(3 + j, [x, 37], [x, 48], [x + 9, 48]); O(3 + j, x - 17, 30, 9, 2.4, 5.4); O(3 + j, x + 17, 30, 9, 4, 7); T(j + 1, x + 26, 60, 3 + j, 22) }
   L(5, [452, 33], [474, 57], [463, 68], [463, 22], [474, 33], [452, 57]); T('z', 510, 56, 6, 32); T('z', 530, 36, 6, 32);
